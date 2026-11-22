@@ -21,10 +21,10 @@ python3 scripts/hash_password.py
 
 未配置 `CHAT_PASSWORD_HASH` / `CHAT_PASSWORD` 时，首次启动会生成一次性随机密码并打印到日志。
 
-前端产物默认从 `server/public` 读取；若为空，先执行：
+前端产物默认从 `public/dist` 读取；若为空，先执行：
 
 ```bash
-server/scripts/build_frontend.sh   # pnpm build + 同步 dist
+scripts/build_frontend.sh   # 在 public/ 内 pnpm build，产物输出到 public/dist
 ```
 
 ## 目录
@@ -41,7 +41,8 @@ views/settings.py        /api/settings/*
 views/files.py           /api/files/*
 views/proxy.py           /api/proxy/*
 login/            登录页（原生 HTML/CSS/JS）
-public/           前端构建产物（由脚本同步）
+public/           前端工程（src/ 源码、tsconfig.json、rspack.config.ts、package.json 等）
+public/dist/      前端构建产物（由 pnpm build 输出）
 scripts/          hash_password.py、build_frontend.sh
 ```
 

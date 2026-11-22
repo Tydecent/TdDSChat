@@ -1,18 +1,14 @@
 #!/usr/bin/env bash
-# 构建前端并把产物同步到 server/public（Flask 直接托管）
+# 构建前端：源码与配置位于 public/，产物输出到 public/dist（Flask 直接托管）
 set -euo pipefail
 
-SERVER_DIR="$(cd "$(dirname "$0")" && pwd)"
-ROOT="$(cd "$SERVER_DIR/.." && pwd)"
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+PUBLIC_DIR="$ROOT/public"
 
-cd "$ROOT"
+cd "$PUBLIC_DIR"
 if [ ! -d node_modules ]; then
   pnpm install
 fi
 pnpm build
 
-rm -rf "$SERVER_DIR/public"
-mkdir -p "$SERVER_DIR/public"
-cp -r "$ROOT/dist/." "$SERVER_DIR/public/"
-
-echo "[build] 前端产物已同步到 $SERVER_DIR/public"
+echo "[build] 前端产物已输出到 $PUBLIC_DIR/dist"

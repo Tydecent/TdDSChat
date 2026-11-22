@@ -65,7 +65,7 @@ class Config:
     MAX_CONTENT_LENGTH: int = _env_int("MAX_CONTENT_LENGTH_MB", 64) * 1024 * 1024
 
     # ---- 前端产物 ----
-    STATIC_DIST: Path = _env_path("STATIC_DIST", BASE_DIR / "public")
+    STATIC_DIST: Path = _env_path("STATIC_DIST", BASE_DIR / "public" / "dist")
 
     # ---- 登录限流 ----
     LOGIN_MAX_ATTEMPTS: int = _env_int("LOGIN_MAX_ATTEMPTS", 8)

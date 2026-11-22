@@ -143,8 +143,8 @@ def _spa_index_or_404():
                 "<div style='font:16px/1.7 system-ui;padding:48px;max-width:720px;margin:auto'>"
                 "<h1>前端产物缺失</h1>"
                 f"<p>未找到 <code>{index_file}</code>。</p>"
-                "<p>请在仓库根目录执行 <code>pnpm install &amp;&amp; pnpm build</code>，"
-                "然后把 <code>dist/</code> 拷贝到 <code>server/public/</code>，"
+                "<p>请在 <code>public/</code> 目录执行 <code>pnpm install &amp;&amp; pnpm build</code>，"
+                "产物输出到 <code>public/dist/</code>，"
                 "或通过环境变量 <code>STATIC_DIST</code> 指向构建产物目录。</p>"
                 "</div>",
                 status=503,
